@@ -1,4 +1,4 @@
-# Calons Android 1.4.3
+# Calons Android 1.4.4
 
 APK de publication, signé avec une clé de production durable, non débogable.
 Application « Calons », identifiant `fr.calons.app`, Android 7/API 24 minimum.
@@ -6,7 +6,7 @@ L’interface React est embarquée avec Capacitor ; les capteurs sont lus native
 
 ## Installation
 
-Télécharger `Calons-1.4.3.apk` depuis la release Android, ouvrir le fichier sur le
+Télécharger `Calons-1.4.4.apk` depuis la release Android, ouvrir le fichier sur le
 téléphone et autoriser cette installation depuis le navigateur si Android le demande.
 L’application fonctionne hors ligne dès l’installation.
 
@@ -63,4 +63,4 @@ la batterie et l’encoche ; essayer les trois thèmes et les paramètres ; vér
 l’auteur en bas. Calibrer à plat, activer le son puis tester la reprise après
 arrière-plan et le fonctionnement hors ligne.
 
-Le bundle `Calons-1.4.3.aab` sert à Google Play ; l’APK sert à l’installation directe. Voir [le guide Google Play](docs/google-play/README.md).
+Le bundle `Calons-1.4.4.aab` sert à Google Play ; l’APK sert à l’installation directe. Voir [le guide Google Play](docs/google-play/README.md).

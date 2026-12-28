@@ -5,6 +5,7 @@ import './style.css';
 import { SensorTracker, requestSensorAccess, listenSensors } from './sensors.js';
 import { isNativeAndroid, AndroidSensors, setSystemBarTheme } from './platform.js';
 import { listenNativeSensors } from './native-sensors.js';
+import { keepScreenAwake } from './wake-lock.js';
 import { SoundGuide } from './audio.js';
 import { ModernMeasure, SettingsDialog, ThemePicker, THEMES } from './themes.jsx';
 import './themes.css';
@@ -58,8 +59,10 @@ function App(){
  useEffect(()=>{const id=setInterval(()=>setMeasurement(tracker.current.snapshot(performance.now())),1000);const net=()=>setOffline(!navigator.onLine);const prompt=e=>{e.preventDefault();setInstall(e)};window.addEventListener('online',net);window.addEventListener('offline',net);window.addEventListener('beforeinstallprompt',prompt);
  if(!isNativeAndroid && 'serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).then(()=>navigator.serviceWorker.ready).then(()=>setCached(true)).catch(()=>setMessage('Le cache hors connexion n’a pas pu être préparé. Rechargez avec une connexion.'));
  return()=>{clearInterval(id);window.removeEventListener('online',net);window.removeEventListener('offline',net);window.removeEventListener('beforeinstallprompt',prompt)}},[]);
+ useEffect(()=>{if(!isNativeAndroid)return keepScreenAwake(navigator,document,window)},[]);
  useEffect(()=>{if(!access)return;if(isNativeAndroid)return listenNativeSensors(AndroidSensors,document,tracker.current,setMeasurement,setAccessError);return listenSensors(window,document,tracker.current,access,setMeasurement)},[access]);
  async function start(){if(starting.current)return;starting.current=true;setMessage('');setAccessError('');try{const granted=isNativeAndroid?await AndroidSensors.availability():await requestSensorAccess(window);if(isNativeAndroid&&!granted.available)throw new Error('Aucun capteur Android disponible.');tracker.current.suspend(document.hidden);setMeasurement(tracker.current.snapshot(performance.now()));setStartedAt(performance.now());setAccess(granted);setEnabled(true);setMode('sensor')}catch(e){setAccessError(e.message);setMessage(e.message)}finally{starting.current=false}}
+ useEffect(()=>{if(isNativeAndroid)start()},[]);
  function save(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{setMessage('Stockage indisponible : les réglages ne seront pas conservés.')}}
  const angles=mode==='manual'?manual:raw&&cal?calibratedAngles(raw,cal):null;
  let result=null,error='';try{if(angles)result=solve(angles.pitch,angles.roll,config)}catch(e){error=e.message}

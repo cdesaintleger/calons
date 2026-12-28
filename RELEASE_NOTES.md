@@ -1,3 +1,15 @@
+# v1.4.4 — Maintien de l’écran allumé et démarrage capteur Android
+
+- Maintien de l’écran allumé pendant l’utilisation de Calons au premier plan : `FLAG_KEEP_SCREEN_ON` sur Android natif (sans nouvelle permission) et API Screen Wake Lock sur Web/PWA avec libération automatique en arrière-plan et reprise au retour.
+- Démarrage automatique des capteurs natifs à l’ouverture sur Android (la demande manuelle par clic est conservée sur Web/iOS).
+- Workflow Android relié dynamiquement à la version de `package.json`.
+- Nouvelle version Android signée (`fr.calons.app`, `1.4.4`, `versionCode 5`) avec la même clé historique pour la mise à jour directe.
+- Mesures, calibration, calcul des cales et guidage sonore inchangés.
+
+Validation : 62 tests JavaScript (builds `/calons/` et `/`), tests unitaires Android Java, déploiement GitHub Pages, compilation APK/AAB et vérification de signature via GitHub Actions. Aucune nouvelle validation physique sur téléphone réel n’est revendiquée.
+
+---
+
 # v1.4.3 — Unification Web et Android
 
 - Fusion des branches `main` et `release/android-1.4.0` : une base unique pour la PWA GitHub Pages et l’application Android.

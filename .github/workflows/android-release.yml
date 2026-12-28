@@ -44,12 +44,13 @@ jobs:
         run: ./gradlew --no-daemon testReleaseUnitTest assembleRelease bundleRelease
       - name: Verify release APK
         run: |
+          VERSION=$(node -p "require('./package.json').version")
           mkdir -p apk
-          cp android/app/build/outputs/apk/release/app-release.apk apk/Calons-1.4.3.apk
-          cp android/app/build/outputs/bundle/release/app-release.aab apk/Calons-1.4.3.aab
-          jarsigner -verify apk/Calons-1.4.3.aab | tee apk/bundle-signature.txt
+          cp android/app/build/outputs/apk/release/app-release.apk "apk/Calons-${VERSION}.apk"
+          cp android/app/build/outputs/bundle/release/app-release.aab "apk/Calons-${VERSION}.aab"
+          jarsigner -verify "apk/Calons-${VERSION}.aab" | tee apk/bundle-signature.txt
           grep -q 'jar verified' apk/bundle-signature.txt
-          keytool -printcert -jarfile apk/Calons-1.4.3.aab > apk/bundle-certificate.txt
+          keytool -printcert -jarfile "apk/Calons-${VERSION}.aab" > apk/bundle-certificate.txt
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs apk/*.apk | tee apk/signature.txt
           "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging apk/*.apk > apk/package-info.txt
           if grep -q 'application-debuggable' apk/package-info.txt; then exit 1; fi
