@@ -1,3 +1,17 @@
+# v1.4.5 — Nouveaux thèmes modernes Cockpit, Studio et Carbone
+
+- Ajout de trois nouveaux thèmes modernes dans **⚙ Paramètres → Apparence** (en plus de Classique, Clair et Bleu nuit) :
+  - **Cockpit** : graphite sombre et cyan électrique.
+  - **Studio** : blanc pur et indigo pour le plein jour.
+  - **Carbone** : noir OLED et ambre chaud, sans lumière bleue.
+- Contraste des barres système Android et `theme-color` adaptés automatiquement à chaque thème.
+- Nouvelle version Android signée (`fr.calons.app`, `1.4.5`, `versionCode 6`) avec la même clé historique pour la mise à jour directe.
+- Mesures, calibration, calcul des cales, maintien d’écran et guidage sonore inchangés.
+
+Validation : 63 tests JavaScript (builds `/calons/` et `/`), tests unitaires Android Java, déploiement GitHub Pages, compilation APK/AAB et vérification de signature via GitHub Actions. Aucune nouvelle validation physique sur téléphone réel n’est revendiquée.
+
+---
+
 # v1.4.4 — Maintien de l’écran allumé et démarrage capteur Android
 
 - Maintien de l’écran allumé pendant l’utilisation de Calons au premier plan : `FLAG_KEEP_SCREEN_ON` sur Android natif (sans nouvelle permission) et API Screen Wake Lock sur Web/PWA avec libération automatique en arrière-plan et reprise au retour.

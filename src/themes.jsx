@@ -3,10 +3,14 @@ import { MeasurementNotice } from './MeasurementNotice.jsx';
 import { WHEELS } from './level.js';
 
 export const THEMES = [
- {id:'classic',name:'Classique',description:'Le thème d’origine'},
- {id:'light',name:'Clair',description:'Ivoire et vert profond'},
- {id:'night',name:'Bleu nuit',description:'Marine et turquoise'},
+ {id:'classic',name:'Classique',description:'Le thème d’origine',dark:false,themeColor:'#f5f4ef'},
+ {id:'light',name:'Clair',description:'Ivoire et vert profond',dark:false,themeColor:'#f6f5ef'},
+ {id:'night',name:'Bleu nuit',description:'Marine et turquoise',dark:true,themeColor:'#101b2b'},
+ {id:'cockpit',name:'Cockpit',description:'Graphite et cyan électrique',dark:true,themeColor:'#0b0e14'},
+ {id:'studio',name:'Studio',description:'Blanc pur et indigo',dark:false,themeColor:'#f7f8fa'},
+ {id:'carbon',name:'Carbone',description:'Noir OLED et ambre',dark:true,themeColor:'#09090b'},
 ];
+export const DARK_THEMES = new Set(THEMES.filter(t=>t.dark).map(t=>t.id));
 export function ThemePicker({value,onChange}) {
  return <fieldset className="theme-picker"><legend>Apparence</legend>{THEMES.map(theme=><label key={theme.id} className={'theme-option '+theme.id}><input type="radio" name="theme" value={theme.id} checked={value===theme.id} onChange={()=>onChange(theme.id)}/><span className="theme-swatch" aria-hidden="true"/><span><strong>{theme.name}</strong><small>{theme.description}</small></span></label>)}</fieldset>;
 }

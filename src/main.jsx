@@ -20,7 +20,7 @@ function initialConfig(){try{const c=read('ducato-config',defaults);validate(c);
 function App(){
  const [theme,setTheme]=useState(()=>{const saved=read('calons-theme','classic');return THEMES.some(t=>t.id===saved)?saved:'classic'});
  const [preferences,setPreferences]=useState(false),[help,setHelp]=useState(false);
- useEffect(()=>{document.documentElement.dataset.theme=theme;setSystemBarTheme(theme);document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='night'?'#101b2b':'#f5f4ef')},[theme]);
+ useEffect(()=>{const current=THEMES.find(t=>t.id===theme);document.documentElement.dataset.theme=theme;setSystemBarTheme(theme);document.querySelector('meta[name="theme-color"]')?.setAttribute('content',current?.themeColor||'#f5f4ef')},[theme]);
  const [config,setConfig]=useState(initialConfig),[draft,setDraft]=useState(config),[settings,setSettings]=useState(false);
  const [view,setView]=useState('vehicle'),[access,setAccess]=useState(null);
  const [mode,setMode]=useState('sensor'),[manual,setManual]=useState({pitch:1.4,roll:-1.8}),[enabled,setEnabled]=useState(false);

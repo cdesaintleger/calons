@@ -1,13 +1,13 @@
 # Calons — dossier Google Play
 
 Compte personnel de Christophe de saint leger. Contact public : christophe@lindev.fr.
-Application `fr.calons.app`, version 1.4.4, versionCode 5, Android 7 minimum, cible Android 16/API 36.
+Application `fr.calons.app`, version 1.4.5, versionCode 6, Android 7 minimum, cible Android 16/API 36.
 
 Ce dossier prépare une soumission ; il ne signifie pas que Calons est déjà publiée ou approuvée sur Google Play.
 
 ## Fichiers
 
-- `Calons-1.4.4.aab`, joint à la release GitHub : fichier à importer dans Play Console (pas l’APK).
+- `Calons-1.4.5.aab`, joint à la release GitHub : fichier à importer dans Play Console (pas l’APK).
 - `fiche-fr.md` : nom, description courte et complète, notes de version.
 - `assets/icone-512.png` : icône 512 × 512.
 - `assets/presentation-1024x500.png` : visuel de présentation.
