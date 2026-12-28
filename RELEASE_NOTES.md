@@ -1,3 +1,14 @@
+# v1.4.3 — Unification Web et Android
+
+- Fusion des branches `main` et `release/android-1.4.0` : une base unique pour la PWA GitHub Pages et l’application Android.
+- Intégration du correctif du service worker (`b6048ac`) : la navigation vers `privacy.html` n’est plus remplacée par la coquille applicative, et le nouveau cache prend le relais dès la fin du téléchargement.
+- Nouvelle version Android signée (`versionCode 4`) avec APK d’installation directe et App Bundle (`.aab`) pour Google Play, conservant la même clé et le même identifiant `fr.calons.app` pour permettre la mise à jour directe depuis 1.4.0/1.4.1/1.4.2.
+- Mesures, calibration, calcul des cales et guidage sonore inchangés.
+
+Validation : tests JavaScript (web `/calons/` et Android `/`), tests unitaires Android Java, compilation APK/AAB et vérification de signature via GitHub Actions avant publication.
+
+---
+
 # Android 1.4.2 — Préparation Google Play
 
 - Bundle Android App Bundle (.aab) signé, en plus de l’APK d’installation directe.
